@@ -609,6 +609,33 @@ class DDR4_2400_16x4(DRAMInterface):
     VDD = "1.2V"
     VDD2 = "2.5V"
 
+class PCM_2400_16x4(DDR4_2400_16x4):
+    # Set PMC features
+    device_size = "512GiB"
+
+    # Set PCM timings
+    tCK = "0.833ns"     # 1200 MHz
+    tRCD = "75.70ns"
+    tWR = "197.95ns"
+
+class STTRAM_2400_16x4(DDR4_2400_16x4):
+    # Set STTRAM features
+    device_size = "512GiB"
+
+    # Set STTRAM timings
+    tCK = "0.833ns"     # 1200 MHz
+    tRCD = "58.00ns"
+    tWR = "72.50ns"
+
+class ReRAM_2400_16x4(DDR4_2400_16x4):
+    # Set ReRAM features
+    device_size = "512GiB"
+
+    # Set ReRAM timings
+    tCK = "0.833ns"     # 1200 MHz
+    tRCD = "52.50ns"
+    tWR = "38.61ns"
+
 
 # A single DDR4-2400 x64 channel (one command and address bus), with
 # timings based on a DDR4-2400 8 Gbit datasheet (Micron MT40A1G8)

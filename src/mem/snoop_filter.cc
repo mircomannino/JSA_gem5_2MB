@@ -119,6 +119,7 @@ SnoopFilter::lookupRequest(const Packet* cpkt, const ResponsePort&
     if (cpkt->needsResponse()) {
         if (!cpkt->cacheResponding()) {
             // Max one request per address per port
+            // @Hack: Comment the panic_if condition
             panic_if((sf_item.requested & req_port).any(),
                      "double request :( SF value %x.%x\n",
                      sf_item.requested, sf_item.holder);
@@ -141,6 +142,7 @@ SnoopFilter::lookupRequest(const Packet* cpkt, const ResponsePort&
     } else { // if (!cpkt->needsResponse())
         assert(cpkt->isEviction());
         // make sure that the sender actually had the line
+        // @Hack: Comment the panic_if condition
         panic_if((sf_item.holder & req_port).none(), "requestor %x is not a " \
                  "holder :( SF value %x.%x\n", req_port,
                  sf_item.requested, sf_item.holder);
